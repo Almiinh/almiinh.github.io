@@ -4,6 +4,7 @@ import { getCollection } from "astro:content";
 import FormattedDate from "$/components/FormattedDate.astro";
 import Layout from "$/layouts/Layout.astro";
 import Card from "$/components/Cards/Card.astro";
+import Tags from "$/components/Tags.astro";
 
 const posts = (await getCollection("blog")).sort(
     (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
@@ -22,9 +23,10 @@ const posts = (await getCollection("blog")).sort(
                         <div class="info"> 
                             <h3 class="title">{post.data.title}</h3>
                             <p class="desc">{post.data.description}</p>
-                            <p class="date">
+                            <div class="last">
                                 <FormattedDate date={post.data.pubDate} />
-                            </p>
+                                { post.data.tags && (<Tags tags={post.data.tags} />)}
+                            </div>
                         </div>
                     </Card>
                 </li>
@@ -67,8 +69,13 @@ const posts = (await getCollection("blog")).sort(
             object-fit: contain;
         }
     }
+    .info {
+        flex: 1;             /* fills the space beside the image */
+        align-self: stretch; /* full width when stacked on mobile */
+        min-width: 0;
+    }
     .desc,
-    .date {
+    .last {
         text-decoration: none;
     }
     .title {
@@ -79,13 +86,18 @@ const posts = (await getCollection("blog")).sort(
         margin: 0;
         color: var(--color-text-secondary);
     }
-    .date {
-        margin: 0.5rem 0 0 0;
+    .last {
+        display: flex;
+        margin: 0.5rem 0 0 0; 
         color: rgb(var(--gray));
         font-size: 0.8rem;
+
+        :global(.tags) {
+            margin-left: auto;
+        }
     }
     ul li a:hover h4,
-    ul li a:hover .date {
+    ul li a:hover .last {
         color: rgb(var(--color-text-secondary));
     }
     ul a:hover img {

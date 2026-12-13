@@ -10,7 +10,7 @@ import previewLogoBash from "$/assets/blog/logo_bash.png";
 
 export interface Tag {
     name: string;
-    backgroundColor: string;
+    backgroundColor?: string;
 }
 
 const tags: Record<string, Tag> = {

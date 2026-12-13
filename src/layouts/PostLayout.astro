@@ -6,6 +6,8 @@ import Layout from "$/layouts/Layout.astro";
 import "$/assets/styles/markdown.css";
 import TOC from "$/components/Blog/TOC.astro";
 import type { MarkdownHeading } from "astro";
+import Tags from "$/components/Tags.astro";
+import type Tag from "$/components/Tags.astro";
 
 interface Props {
     post: CollectionEntry<"blog">;
@@ -94,6 +96,7 @@ const headings: MarkdownHeading[] = (post.rendered?.metadata?.headings as Markdo
                         )
                     }
                 </div>
+                { tags.length > 0 && (<Tags tags={tags} />)}
                 <hr />
             </div>
             <div class="hero-image">

@@ -5,26 +5,15 @@ pubDate: 2025-11-08
 heroImage: ../../assets/blog/logo_git.png
 heroSize: small
 noTableHead: true
+tags: 
+    -   name: Cheatsheet
+        backgroundColor: gray
+    -   name: Git
+        backgroundColor: "#f05033"
 ---
 > [!note] What is Git?
 > Git is a **version control system** (**VCS**) that tracks changes and preserves the version history of all files in a project.
 
-
-```js
-// Shiki code-block pipeline (ported from astro-theme-pure)
-import {
-    addCollapse,
-    addCopyButton,
-    addLanguage,
-    addTitle,
-    updateStyle,
-} from "./src/plugins/shiki-custom-transformers.ts";
-import {
-    transformerNotationDiff,
-    transformerNotationHighlight,
-    transformerRemoveNotationEscape,
-} from "./src/plugins/shiki-official/transformers.ts";
-```
 
 
 > [!tip] References

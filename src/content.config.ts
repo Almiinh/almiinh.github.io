@@ -16,7 +16,10 @@ const blog = defineCollection({
             heroSize: z.enum(["small", "large"]).default("large"),
             foldHeadings: z.boolean().optional(),
             noTableHead: z.boolean().optional(),
-            tags: z.array(z.string()).optional(),
+            tags: z.array(z.object({
+                name: z.string(),
+                backgroundColor: z.string().optional()
+            })).optional(),
         }),
 });
 

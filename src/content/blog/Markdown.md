@@ -4,6 +4,9 @@ description: Match Markdown to HTML tags
 pubDate: 2026-03-07
 heroImage: ../../assets/blog/logo_markdown.svg
 heroSize: small
+tags:
+    - name: Cheatsheet
+      backgroundColor: gray
 
 ---
 ## Inline text

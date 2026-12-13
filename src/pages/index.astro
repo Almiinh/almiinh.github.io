@@ -24,7 +24,7 @@ const blogCards: Content[] = posts.slice(0, 3).map((post) => {
         desc: post.data.description,
         // works whether your schema uses image() or a plain string
         image: typeof hero === "string" ? hero : hero?.src,
-        tags: [{ name: "Blog", backgroundColor: "#705C53" }],
+        tags: [{ name: "Blog", backgroundColor: "#705C53" }, ...(post.data.tags ?? [])],
     };
 });
 
