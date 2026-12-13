@@ -6,6 +6,7 @@ import previewConway from "$/assets/index/preview-conway.webp";
 import previewCarRental from "$/assets/index/preview-car-rental.png";
 import previewTheaterTracker from "$/assets/index/preview-theater-tracker.png";
 import previewCloudComputing from "$/assets/index/preview-cloud-computing.png";
+import previewLogoBash from "$/assets/blog/logo_bash.png";
 
 export interface Tag {
     name: string;
@@ -32,17 +33,50 @@ const tags: Record<string, Tag> = {
     svelte: { name: "Svelte", backgroundColor: "#ff3e00" },
     ts: { name: "TypeScript", backgroundColor: "#3178c6" },
     dsa: { name: "DSA", backgroundColor: "#ffd983" },
+    shell: { name: "Shell", backgroundColor: "#89e051" },
 };
 
-export interface Project {
-    href: string,
-    tags: Tag[],
-    image?: string,
-    title: string,
-    desc?: string
+export interface Content {
+    href: string;
+    tags: Tag[];
+    image?: string;
+    title: string;
+    desc?: string;
 }
 
-const csProjects: Project[] = [
+
+const featured: Content[] = [
+    {
+        href: "/web/project18-battleship/index.html",
+        image: "/web/project18-battleship/preview.png",
+        tags: [{ name: "TS, Game Logic, DOM Manipulation", backgroundColor: "#3178c6" }],
+        title: "Battleship Game",
+        desc: "Play Battleship game against the computer",
+    },
+    {
+        href: "/web/project3-rock-paper-scissors/index.html",
+        tags: [{ ...tags.js, name: "JS Basics" }],
+        image: "/web/project3-rock-paper-scissors/preview.png",
+        title: "Rock Paper Scissors",
+        desc: "Play Rock Paper Scissors game against the computer",
+    },
+    {
+        href: "/web/project5-calculator/index.html",
+        image: "/web/project5-calculator/preview.png",
+        tags: [{ ...tags.js, name: "DOM Key Bindings Event" }],
+        title: "Calculator",
+        desc: "Use a functional calculator with keyboard support",
+    },
+    {
+        href: "/web/project9-tic-tac-toe/index.html",
+        image: "/web/project9-tic-tac-toe/preview.png",
+        tags: [{ ...tags.js, name: "JS Modules" }],
+        title: "Tic Tac Toe",
+        desc: "Play Tic Tac Toe game against another player",
+    },
+];
+
+const csProjects: Content[] = [
     {
         href: "https://github.com/Almiinh/cloud-computing/",
         tags: [tags.cloud, tags.java],
@@ -103,7 +137,7 @@ const csProjects: Project[] = [
     },
 ];
 
-const mlProjects: Project[] = [
+const mlProjects: Content[] = [
     {
         href: "https://github.com/Almiinh/ml-exercises/blob/main/dl/dl_ImageClassification.ipynb",
         tags: [tags.dl],
@@ -138,7 +172,7 @@ const mlProjects: Project[] = [
     },
 ];
 
-const webProjects: Project[] = [
+const webProjects: Content[] = [
     {
         href: "/web/project1-odin-recipes/index.html",
         tags: [{ ...tags.html, name: "HTML Basics" }],
@@ -238,37 +272,6 @@ const webProjects: Project[] = [
     },
 ];
 
-const featuredProjects: Project[] = [
-    {
-        href: "/web/project18-battleship/index.html",
-        image: "/web/project18-battleship/preview.png",
-        tags: [{ name: "TS, Game Logic, DOM Manipulation", backgroundColor: "#3178c6" }],
-        title: "Battleship Game",
-        desc: "Play Battleship game against the computer",
-    },
-    {
-        href: "/web/project3-rock-paper-scissors/index.html",
-        tags: [{ ...tags.js, name: "JS Basics" }],
-        image: "/web/project3-rock-paper-scissors/preview.png",
-        title: "Rock Paper Scissors",
-        desc: "Play Rock Paper Scissors game against the computer",
-    },
-    {
-        href: "/web/project5-calculator/index.html",
-        image: "/web/project5-calculator/preview.png",
-        tags: [{ ...tags.js, name: "DOM Key Bindings Event" }],
-        title: "Calculator",
-        desc: "Use a functional calculator with keyboard support",
-    },
-    {
-        href: "/web/project9-tic-tac-toe/index.html",
-        image: "/web/project9-tic-tac-toe/preview.png",
-        tags: [{ ...tags.js, name: "JS Modules" }],
-        title: "Tic Tac Toe",
-        desc: "Play Tic Tac Toe game against another player",
-    },
-];
-
 const projects = [
     {
         heading: "CS Projects",
@@ -287,4 +290,4 @@ const projects = [
     },
 ];
 
-export { projects, tags, featuredProjects};
+export { projects, tags, featured };

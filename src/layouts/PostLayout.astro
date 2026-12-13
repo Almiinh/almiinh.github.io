@@ -21,6 +21,7 @@ const {
     heroSize,
     foldHeadings = false,
     noTableHead = false,
+    tags = [],
 } = post.data;
 const headings: MarkdownHeading[] = (post.rendered?.metadata?.headings as MarkdownHeading[]) ?? [];
 ---
@@ -55,7 +56,7 @@ const headings: MarkdownHeading[] = (post.rendered?.metadata?.headings as Markdo
             let next = details.nextSibling;
             while (next) {
                 const isHeading = next instanceof Element && /^H[1-6]$/.test(next.tagName);
-                const nextLevel = isHeading ? parseInt(next.tagName[1], 10) : Infinity;
+                const nextLevel = isHeading ? parseInt((next as HTMLElement).tagName[1], 10) : Infinity;
 
                 if (isHeading && nextLevel <= level) break;
 

@@ -1,7 +1,19 @@
 # Portfolio Website
 
-This is my portfolio website built with Astro.
-Take a look here : <https://almiinh.github.io/>
+This is my portfolio website built with Astro. Take a look here : <https://almiinh.github.io/>
+
+## Quickstart
+1. Install [bun](https://bun.com/docs/installation#installation).
+2. Download files and install dependencies
+```sh
+git clone <this repo url>
+cd <this repo folder>
+bun install
+```
+3. Run it
+```sh
+bun run dev
+```
 
 ## 🚀 Project Structures
 
@@ -33,5 +45,4 @@ All commands are run from the root of the project, from a terminal:
 | `bun run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `bun run astro -- --help` | Get help using the Astro CLI                     |
 
-
-© 2026 Minh-Hoang HUYNH. All rights reserved.
+© 2024-2026 Minh-Hoang HUYNH. All rights reserved.

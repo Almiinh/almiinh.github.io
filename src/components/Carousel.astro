@@ -170,14 +170,18 @@ const {
                 flex: 0 0 var(--slide-width);
                 align-items: stretch;
                 padding: 0 0.5rem;
+                
+                :global(img) {
+                    width: 100%;
+                    height: auto;
+                    max-height: 10rem;
+                    object-fit: contain;
+                }
+                .card {
+                    width: 100%;
+                }
             }
 
-            .carousel-slide :global(img) {
-                width: 100%;
-                height: auto;
-                max-height: 10rem;
-                object-fit: cover;
-            }
         }
 
         .carousel-controls {
